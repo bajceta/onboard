@@ -77,6 +77,16 @@ new distributions are always welcome too.
 
         Next step is "Build and Install from Source"
 
+ 
+## Void Linux:
+
+        # Install dependencies
+        sudo xbps-install python3-distutils-extra dconf-devel eudev-libudev-devel gtk+3-devel hunspell-devel libcanberra-devel
+ libX11-devel libXi-devel libXtst-devel libxkbfile-devel python3-devel
+        Next step is "Build and Install from Source"
+
+
+
 ## Build and Install from Source
         git clone https://github.com/onboard-osk/onboard
         cd onboard
