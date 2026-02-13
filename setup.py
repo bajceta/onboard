@@ -87,8 +87,8 @@ required_ver = version.Version('2.12')
 assert current_ver >= required_ver , 'needs DistUtilsExtra.auto >= 2.12'
 
 project_root = dirname(abspath(__file__))
-build_root = join(project_root, 'build', 'lib*{}.*' \
-                  .format(sys.version_info.major))
+build_root = join(project_root, 'build', 'lib.*-cpython-{python_version}'.format(
+    python_version=sys.version_info.major * 100 + sys.version_info.minor))
 libs_to_symlink = [['Onboard', 'osk*.so'],
                    ['Onboard/pypredict', 'lm*.so']]
 setup_command = sys.argv[1] if len(sys.argv) >= 2 else ""
@@ -184,8 +184,13 @@ def symlink_extension_libraries(setup_command):
     Remove this at any time if there is a better way.
     """
     if setup_command in ["build", "build_ext"]:
+        build_dirs = glob.glob(build_root)
+        if not build_dirs:
+            print("setup.py: warning: could not find build directory {}".format(build_root))
+            return
+        actual_build_root = build_dirs[0]
         for path, pattern in libs_to_symlink:
-            files = glob.glob(join(build_root, path, pattern))
+            files = glob.glob(join(actual_build_root, path, pattern))
             for file in files:
                 dstfile = join(path, split(file)[1])
                 print("symlinking {} to {}".format(file, dstfile))
